@@ -1,0 +1,138 @@
+<section class="evergreen-hero" style="background-color: {{ section.settings.background_color }};">
+
+  <div class="evergreen-hero-content">
+
+    {% if section.settings.heading != blank %}
+      <h1>{{ section.settings.heading | escape }}</h1>
+    {% endif %}
+
+    {% if section.settings.description != blank %}
+      <p>{{ section.settings.description | escape }}</p>
+    {% endif %}
+
+    {% if section.settings.show_button and section.settings.button_link != blank and section.settings.button_label != blank %}
+      <a class="hero-action" href="{{ section.settings.button_link | escape }}">
+        {{ section.settings.button_label | escape }}
+      </a>
+    {% endif %}
+
+  </div>
+
+  {% if section.settings.hero_image != blank %}
+    {{ section.settings.hero_image
+ | image_url: width: 1200
+ | image_tag
+    }}
+  {% endif %}
+
+</section>
+
+{% stylesheet %}
+  .evergreen-hero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 32px;
+    padding: 60px 32px;
+  }
+
+  .evergreen-hero h1 {
+    font-size: 42px;
+    line-height: 1.2;
+  }
+
+  .evergreen-hero img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .evergreen-hero a {
+    display: inline-block;
+    padding: 12px 24px;
+    margin-top: 16px;
+    background: #263e32;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+
+  @media (max-width: 768px) {
+    .evergreen-hero {
+      grid-template-columns: 1fr;
+      padding: 32px 20px;
+    }
+
+    .evergreen-hero h1 {
+      font-size: 32px;
+    }
+
+    .hero-action {
+      text-align: center;
+      width: 100%;
+    }
+  }
+
+  .evergreen-hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-left: 5px;
+  }
+
+  .evergreen-hero-content h1,
+  .evergreen-hero-content p {
+    margin: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+  {
+    "name": "Evergreen Hero",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Hero Heading",
+        "default": "Explore the collection"
+      },
+      {
+        "type": "textarea",
+        "id": "description",
+        "label": "Hero Description",
+        "default": "Discover your next adventure."
+      },
+      {
+        "type": "image_picker",
+        "id": "hero_image",
+        "label": "Hero Image"
+      },
+      {
+        "type": "text",
+        "id": "button_label",
+        "label": "Button Label",
+        "default": "Shop Now"
+      }, {
+        "type": "url",
+        "id": "button_link",
+        "label": "Button Link"
+      }, {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color",
+        "default": "#e8ebe0"
+      }, {
+        "type": "checkbox",
+        "id": "show_button",
+        "label": "Show Button",
+        "default": true
+      }
+    ],
+    "presets": [
+      {
+        "name": "Evergreen Hero"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,66 @@
+<article class="product-card">
+
+  {% if card_product.featured_image != blank %}
+    {{ card_product.featured_image | image_url: width: 400 | image_tag }}
+  {% endif %}
+
+  <p class="product-title">{{ card_product.title | escape }}</p>
+
+  <p>{{ card_product.price | money }}</p>
+
+  {% if card_product.available %}
+    <p class="in-stock">In stock</p>
+  {% else %}
+    <p class="sold-out">Sold Out</p>
+  {% endif %}
+
+  <div class="product-card-action">
+    <a class="view-button" href="{{ card_product.url | escape }}">
+      View Product
+    </a>
+  </div>
+
+</article>
+
+{% stylesheet %}
+  .product-card p {
+    margin: 0 0 6px;
+  }
+
+  .product-title {
+    font-weight: bold;
+  }
+
+  .product-card-action {
+    margin-top: auto;
+  }
+
+  .view-button {
+    display: inline-block;
+    background-color: #263E32;
+    color: #fff;
+    padding-block: 8px;
+    padding-inline: 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 768px) {
+    .product-card {
+      text-align: center;
+    }
+
+    .view-button {
+      width: 100%;
+    }
+  }
+
+  .in-stock {
+    color: #10B981;
+  }
+
+  .sold-out {
+    color: #ED4337;
+  }
+{% endstylesheet %}
