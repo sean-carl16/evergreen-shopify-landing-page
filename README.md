@@ -2,6 +2,20 @@
 
 A responsive, customizable Shopify landing page developed for practice and portfolio purposes using the Horizon theme in a Shopify development store.
 
+## Project Preview
+
+### Desktop View
+
+![Desktop Preview](screenshots/desktop.png)
+
+### Mobile View
+
+![Mobile Preview](screenshots/mobile.png)
+
+### Shopify Theme Editor
+
+![Theme Editor](screenshots/theme-editor.png)
+
 ## Technologies Used
 
 - Shopify Liquid
